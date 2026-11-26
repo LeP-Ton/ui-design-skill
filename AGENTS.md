@@ -16,9 +16,9 @@
   - `token-dictionary.md`：Token 语义字典（6 维度）
   - `visual-validation.md`：需求驱动截图矩阵、视觉评估、问题分级、三轮停止条件与能力降级
 - **explorations/skill-workflows/**：根目录 `SKILL.md` 的版本档案，使用 `SKILL_V{major}.{minor}.md → SKILL.md` 映射；`README.md` 维护版本来源和 `derivedFrom`。目录内文件不可直接注册，根目录 `SKILL.md` 是唯一正式入口
-- **统一主题仓库（ui-theme-hub）**：集中管理所有主题的 Git 仓库（`https://github.com/LeP-Ton/ui-theme-hub/`），AI 从该仓库发现和安装主题
+- **统一主题仓库（ui-theme-hub）**：集中管理主题及其发布校验的 Git 仓库（`https://github.com/LeP-Ton/ui-theme-hub/`）。Skill 从该仓库发现和安装主题，安装时检查 ZIP 完整性及 `theme.json` 是否可解析
 - **theme-config.json**：主题目录配置文件（与 SKILL.md 同目录），`themeDir` 字段指定主题存放目录（绝对路径）
-- **themes/**：本地已安装 theme 目录（默认），每个 theme 从统一仓库安装，自带 theme.json + patterns/standards/assets/examples
+- **本地主题**：位于 `themeDir` 下，每个主题包含 `theme.json` 和按需提供的资源，见 [主题结构约定](references/theme-structure.md#目录结构)
 
 ## 关于 superpowers 机制（已评估，不采用）
 曾借鉴 obra/superpowers 的自动触发机制（SessionStart hook 注入 bootstrap + description SDO + plugin 结构），但评估后回退：
@@ -31,7 +31,7 @@ theme.json 包含介绍信息和运行时配置：
 - name/version/description/author/scene/tags：介绍信息
 - requires：对象数组，每项含 name（依赖标识，推断代码风格）和 source（开源地址，AI 不熟悉时从中获取 API）。只放外部依赖，浏览器原生能力（CSS Variables）不列入
 - tokens：6 维度（color/spacing/typography/border/shadow/motion）+ extended 扩展
-- examples/：预览截图（.png/.webp），AI 扫描目录自动发现
+- previews/：由主题仓库用于市场预览，打包下载时排除
 - repository/license/preview：不需要在 theme.json 中声明，由统一主题仓库（ui-theme-hub）管理
 
 ## 已安装 Theme

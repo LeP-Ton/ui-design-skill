@@ -1,0 +1,21 @@
+{
+  "name": "最小主题校验样例",
+  "version": "1.0.0",
+  "description": "只有主题元数据和设计令牌，用于验证无模板主题可发布和安装",
+  "author": "UI Design Skill",
+  "scene": "b2b",
+  "tags": [],
+  "tokens": {
+    "color": {
+      "primary": "#1677ff",
+      "background": { "base": "#ffffff" },
+      "text": { "primary": "#171717" },
+      "border": { "default": "#d9d9d9" }
+    },
+    "spacing": { "unit": 4, "scale": [0, 4, 8, 12, 16] },
+    "typography": { "fontSize": { "base": 14 } },
+    "border": { "radius": { "base": 6 } },
+    "shadow": { "base": "none" },
+    "motion": { "enabled": false }
+  }
+}

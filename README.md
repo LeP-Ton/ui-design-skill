@@ -16,7 +16,7 @@ SKILL.md（骨架）+ references/（按需加载）+ {themeDir}（设计资产�
 ```
 
 - **渐进式披露（progressive disclosure）**：SKILL.md 只保留 6 阶段工作流骨架，详细规则按需从 references/ 加载，避免一次性消耗大量 token
-- **Theme 可以独立演进**：每个 theme 自带 theme.json + patterns/standards/assets/examples
+- **Theme 可以独立演进**：每个主题通过 `theme.json` 提供设计信息，并可附带模板、规范、素材和预览
 - **设计师负责 Theme**，**AI 负责组装、实现与视觉验证**
 
 ## 目录结构
@@ -73,15 +73,15 @@ ln -s /path/to/ui-design-skill ~/.claude/skills/ui-design
 ## Theme 结构
 
 ```
-{theme-name}/
-├── theme.json          # 介绍信息 + tokens（单文件）
-├── patterns/           # 页面/区块模板
-├── standards/          # 场景专属规范
-├── assets/             # 物料素材
-└── examples/           # 市场预览截图
+{dir}/
+├── theme.json          # 必需：主题元数据，可包含设计令牌
+├── patterns/           # 可选：页面和组件模板
+├── standards/          # 可选：场景专属规范
+├── assets/             # 可选：物料素材
+└── previews/           # 可选：市场预览截图，Hub 打包时排除
 ```
 
-theme.json 必需字段：`name`、`version`、`scene`、`tokens`
+主题格式由主题仓库在发布构建时校验，Skill 安装时检查 ZIP 完整性和 `theme.json` 的可读性。详见 [主题契约](references/theme-structure.md#主题契约)。
 
 ## 配置主题目录
 

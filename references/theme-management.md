@@ -97,10 +97,6 @@ find {themeDir} -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | paste -sd
 
 ## 安装校验
 
-安装 theme 后，校验完整性：
+下载的 ZIP 按安装步骤先用 `unzip -t` 检查完整性。解压新主题后或复用已有主题前，确认 `{themeDir}/{dir}/theme.json` 存在、可读取，且能解析为 JSON 对象。检查失败时报告具体原因，并提示重新下载或修复。
 
-- **必需目录存在**：`patterns/`（若缺失提示重新安装）
-- **必需字段完整**：`name`、`version`、`scene`、`tokens`
-- **tokens 6 维度完整**：`color`、`spacing`、`typography`、`border`、`shadow`、`motion`
-- **color 基础字段完整**：`primary`、`background.base`、`text.primary`、`border.default`
-- 若校验不通过，提示用户修复或重新安装
+主题格式由 `ui-theme-hub` 在发布构建时校验。按 [主题目录结构](./theme-structure.md#目录结构) 识别可选资源，按需加载实际存在的内容。

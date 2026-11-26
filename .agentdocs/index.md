@@ -1,5 +1,9 @@
 # AgentDocs 索引
 
+## 需求记录
+
+- [REQ-20261123114905 主题契约校验](workflow/REQ-20261123114905-主题契约校验/README.md) · 本地验收通过。修改主题目录可选性、发布兼容性或安装校验时读取。
+
 ## 当前变更文档
 - `workflow/20261001201649-add-visual-validation-loop.md`
   - 内容：发布 UI Design Skill V2.1，建立运行、截图、评估、修改与再评估的视觉闭环

@@ -5,11 +5,11 @@
 
 ## 目录结构
 
-每个 theme 是 `{themeDir}`（`theme-config.json` 配置的本地主题目录）下的一个子目录，必须包含 `theme.json`：
+主题目录必须包含 `theme.json`。`patterns/`、`standards/`、`assets/`、`previews/` 均为可选资源目录。安装后的主题位于 `{themeDir}`（由 `theme-config.json` 配置）下：
 
 ```
 {dir}/
-├── theme.json              # 必需：介绍页 + tokens（单文件）
+├── theme.json              # 必需：主题元数据，可包含设计令牌
 ├── patterns/               # 可选：页面/区块模板
 │   ├── pages/
 │   └── components/
@@ -18,7 +18,7 @@
 │   ├── icons/
 │   ├── illustrations/
 │   └── fragments/
-└── previews/               # 可选：市场预览截图（.png/.webp）
+└── previews/               # 可选：市场预览截图，Hub 打包时排除
 ```
 
 ## theme.json 格式
@@ -63,9 +63,11 @@
 
 ## 字段说明
 
-### 必需字段
+### 主题契约
 
-`theme.json` 必需字段：`name`、`version`、`scene`、`tokens`。当某场景只有一个 theme 时，该 theme 自动为该场景的默认主题，无需显式声明。
+发布规则以 `ui-theme-hub` 的构建校验为准。Skill 加载主题时读取有效的 `theme.json` 对象，并使用其中实际提供的设计令牌。
+
+仅含 `theme.json` 的示例见 [最小主题样例](../fixtures/minimal-theme/theme.json)。
 
 ### 介绍信息字段
 
